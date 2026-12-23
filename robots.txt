@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danylodrebotr.github.io/ai-money-protocol/sitemap.xml

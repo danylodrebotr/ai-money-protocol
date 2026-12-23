@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>AI Money Protocol — Cash Flow Automation Guides</title>
+    <link>https://danylodrebotr.github.io/ai-money-protocol/blog/index.html</link>
+    <description>Daily practical guides on stopping subscription leaks, automating budgets, and cutting investment fees.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 11:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How Much Does a 1% Investment Fee Actually Cost Over 30 Years?</title>
+      <link>https://danylodrebotr.github.io/ai-money-protocol/blog/how-much-does-1-percent-investment-fee-cost.html</link>
+      <guid>https://danylodrebotr.github.io/ai-money-protocol/blog/how-much-does-1-percent-investment-fee-cost.html</guid>
+      <pubDate>Thu, 24 Dec 2026 11:00:00 +0000</pubDate>
+      <description>Real compounding math showing how a 1% to 1.2% fund or advisory fee quietly drains 20%+ of your long-term portfolio—and how to audit every account.</description>
+    </item>
+    <item>
+      <title>How to Automate the 50/30/20 Budget on Payday (Zero-Willpower System)</title>
+      <link>https://danylodrebotr.github.io/ai-money-protocol/blog/automate-50-30-20-budget-payday-system.html</link>
+      <guid>https://danylodrebotr.github.io/ai-money-protocol/blog/automate-50-30-20-budget-payday-system.html</guid>
+      <pubDate>Thu, 24 Dec 2026 11:00:00 +0000</pubDate>
+      <description>Set up a 4-account automated payday routing machine once and stop relying on willpower or daily expense tracking forever.</description>
+    </item>
+    <item>
+      <title>How to Find Hidden Subscriptions on Your Bank Statement (10-Min Audit)</title>
+      <link>https://danylodrebotr.github.io/ai-money-protocol/blog/how-to-find-hidden-subscriptions-bank-statement.html</link>
+      <guid>https://danylodrebotr.github.io/ai-money-protocol/blog/how-to-find-hidden-subscriptions-bank-statement.html</guid>
+      <pubDate>Thu, 24 Dec 2026 11:00:00 +0000</pubDate>
+      <description>Step-by-step 10-minute method to uncover forgotten recurring charges, silent price hikes, and duplicate apps privately without linking your bank login.</description>
+    </item>
+  </channel>
+</rss>
