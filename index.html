@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Money Protocol — Stop Subscription Leaks &amp; Automate Your Cash Flow</title>
+  <meta name="description" content="100% private browser-based Subscription Leak Scanner, 50/30/20 Payday Automator, Investment Fee Destroyer, and AI Money Prompt Vault.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">AM</span>
+        <span>AI Money Protocol</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <span id="proStatusBadge" class="pro-badge">★ PRO</span>
+        <button id="navUpgradeBtn" class="btn btn-gold btn-sm open-pro-modal">Unlock Pro — $9/mo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill">● 100% Private — Runs Locally in Your Browser</div>
+      <h1>Stop Leaking $200+/Month.<br><span class="gradient-text">Automate Your Cash Flow With AI.</span></h1>
+      <p>
+        Scan bank CSVs for hidden recurring subscriptions, build a zero-willpower 50/30/20 payday system, see how fund fees erode wealth, and copy 24 battle-tested AI money prompts.
+      </p>
+      <div class="hero-cta">
+        <a href="#tools" class="btn btn-primary">Launch Free Toolkit ↓</a>
+        <button class="btn btn-outline open-pro-modal">Unlock Pro Vault — $9/mo</button>
+      </div>
+      <div class="hero-trust">
+        <span>✓ Zero bank logins required</span>
+        <span>✓ Zero data uploaded to servers</span>
+        <span>✓ Instant cancel/refund scripts</span>
+        <span>✓ Works on Mac, Windows &amp; Mobile</span>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Tab Micro-SaaS Workspace -->
+    <section id="tools" class="workspace">
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="scanner">1. Subscription Leak Scanner</button>
+        <button class="tab-btn" data-tab="payday">2. 50/30/20 Payday Automator</button>
+        <button class="tab-btn" data-tab="fees">3. Fee Destroyer</button>
+        <button class="tab-btn" data-tab="prompts">4. AI Prompt Vault (24)</button>
+      </div>
+
+      <!-- Tab 1: Scanner -->
+      <div id="panel-scanner" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <h2>Private CSV Subscription Leak Scanner</h2>
+            <p>Upload any bank statement CSV or paste transaction lines. Everything is parsed locally inside your browser.</p>
+          </div>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="exportMdBtn" class="btn btn-outline btn-sm">Export Blueprint (.md)</button>
+            <button id="printPdfBtn" class="btn btn-outline btn-sm">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="stat-card">
+            <div class="stat-label">Recurring / Month</div>
+            <div id="scanMonthlyTotal" class="stat-value">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Annual Drain</div>
+            <div id="scanAnnualTotal" class="stat-value danger">$0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Checked Savings</div>
+            <div id="scanSavingsTotal" class="stat-value emerald">$0/yr</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">10-Yr Invested @ 8%</div>
+            <div id="scanOpportunity10" class="stat-value gold">$0</div>
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <div class="upload-row">
+            <label class="btn btn-outline btn-sm file-btn">
+              Upload Bank CSV
+              <input id="csvFileInput" type="file" accept=".csv,.txt">
+            </label>
+            <button id="loadSampleCsvBtn" class="btn btn-outline btn-sm">Load Sample Statement</button>
+            <button id="runScanBtn" class="btn btn-primary btn-sm">Scan Transactions</button>
+          </div>
+          <textarea id="csvInput" placeholder="Date,Merchant,Amount&#10;2026-12-01,NETFLIX.COM,-22.99&#10;2026-12-02,ADOBE CLOUD,-59.99"></textarea>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cancel?</th>
+                <th>Merchant</th>
+                <th>Flag</th>
+                <th>Monthly</th>
+                <th>Yearly Cost</th>
+              </tr>
+            </thead>
+            <tbody id="scanResultsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong>Auto-Generated Cancellation Notice</strong>
+            <button id="copyCancelEmailBtn" class="btn btn-outline btn-sm no-print">Copy Email</button>
+          </div>
+          <div id="cancelEmailPreview" class="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: 50/30/20 Payday Automator -->
+      <div id="panel-payday" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>50/30/20 Zero-Willpower Payday Automator</h2>
+            <p>Dial in your income and see the 20-year difference between idle checking cash and automated compounding.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label" for="incomeInput">Monthly Net Income ($)</label>
+                <input id="incomeInput" type="number" min="0" step="100" value="4500">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="startSavingsInput">Current Savings ($)</label>
+                <input id="startSavingsInput" type="number" min="0" step="500" value="5000">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Needs (Essentials): <strong id="needsPctLabel">50%</strong></label>
+              <input id="needsPctRange" type="range" min="25" max="80" value="50">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Wants (Guilt-Free): <strong id="wantsPctLabel">30%</strong></label>
+              <input id="wantsPctRange" type="range" min="5" max="55" value="30">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Automated Investing: <strong id="investPctLabel" style="color:var(--emerald);">20%</strong></label>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">Expected Return: <strong id="returnRateLabel">8%</strong></label>
+                <input id="returnRateRange" type="range" min="2" max="12" step="1" value="8">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Time Horizon: <strong id="yearsLabel">20 yrs</strong></label>
+                <input id="yearsRange" type="range" min="5" max="30" step="1" value="20">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="grid-3" style="margin-bottom:12px;">
+              <div class="stat-card">
+                <div class="stat-label">Needs</div>
+                <div id="bucketNeedsVal" class="stat-value" style="font-size:1.18rem;">$0/mo</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Wants</div>
+                <div id="bucketWantsVal" class="stat-value" style="font-size:1.18rem;">$0/mo</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Invest</div>
+                <div id="bucketInvestVal" class="stat-value emerald" style="font-size:1.18rem;">$0/mo</div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="stat-card">
+                <div class="stat-label">Projected Wealth</div>
+                <div id="projectedWealthVal" class="stat-value emerald">$0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">vs. Idle Checking</div>
+                <div id="projectedAdvantageVal" class="stat-value gold">+$0</div>
+              </div>
+            </div>
+            <ul id="paydayRoutingList" class="routing-list"></ul>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="wealthChartSvg" viewBox="0 0 720 250" aria-label="Compound growth chart"></svg>
+          <div class="legend">
+            <span><span class="legend-dot" style="background:#10b981;"></span>Automated Investing</span>
+            <span><span class="legend-dot" style="background:#94a3b8;"></span>Idle Checking (0.01%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Fee Destroyer -->
+      <div id="panel-fees" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Investment Fee Destroyer</h2>
+            <p>See how a seemingly small 1%–1.5% management fee quietly steals 20%–35% of your long-term portfolio.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label" for="feeStartInput">Starting Balance ($)</label>
+                <input id="feeStartInput" type="number" min="0" step="1000" value="10000">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="feeMonthlyInput">Monthly Contribution ($)</label>
+                <input id="feeMonthlyInput" type="number" min="0" step="50" value="500">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Years Invested: <strong id="feeYearsLabel">30 yrs</strong></label>
+              <input id="feeYearsRange" type="range" min="10" max="40" value="30">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Gross Annual Return: <strong id="feeGrossLabel">8.0%</strong></label>
+              <input id="feeGrossRange" type="range" min="4" max="12" step="0.5" value="8">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Advisor / Fund Fee: <strong id="feeHighLabel" style="color:var(--danger);">1.20%</strong></label>
+              <input id="feeHighRange" type="range" min="0.2" max="2.5" step="0.1" value="1.2">
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="stat-card">
+                <div class="stat-label">0.05% Index Fund</div>
+                <div id="feeLowFinal" class="stat-value emerald">$0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">High-Fee Fund</div>
+                <div id="feeHighFinal" class="stat-value gold">$0</div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="stat-card">
+                <div class="stat-label">Lost to Fees</div>
+                <div id="feeLostTotal" class="stat-value danger">$0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Future Wealth Eaten</div>
+                <div id="feeLostPct" class="stat-value danger">0%</div>
+              </div>
+            </div>
+            <div class="chart-box" style="margin-top:14px;">
+              <svg id="feeBarSvg" viewBox="0 0 700 185" aria-label="Fee comparison chart"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Prompt Vault -->
+      <div id="panel-prompts" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>AI Money Copilot Prompt Vault</h2>
+            <p>4 free starter prompts plus 20 Pro automation, negotiation, career, and tax-prep prompts.</p>
+          </div>
+          <button class="btn btn-gold btn-sm open-pro-modal no-print">Unlock All 24 Prompts</button>
+        </div>
+        <div id="promptFilterBar" class="filter-bar"></div>
+        <div id="promptGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="section-title">
+        <h2>Simple, Transparent Pricing</h2>
+        <p>Start free forever. Upgrade only when you want the full 24-prompt Pro Vault &amp; Blueprint Export.</p>
+      </div>
+      <div class="grid-2" style="max-width:860px;margin:0 auto;">
+        <div class="pricing-card">
+          <div>
+            <span class="tag tag-ok">Free Forever</span>
+            <h3 style="margin:10px 0 4px;">Starter Toolkit</h3>
+            <div class="price-num">$0</div>
+            <div class="price-sub">No signup or card required</div>
+          </div>
+          <ul class="check-list">
+            <li>Private CSV Subscription Leak Scanner</li>
+            <li>50/30/20 Payday Automator &amp; chart</li>
+            <li>Investment Fee Destroyer calculator</li>
+            <li>4 starter AI money prompts</li>
+            <li>Ready-to-send cancellation email</li>
+          </ul>
+          <a href="#tools" class="btn btn-outline">Use Free Now</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div>
+            <span class="tag tag-gold">Best Value · Save 55% Yearly</span>
+            <h3 style="margin:10px 0 4px;">Pro Money Vault</h3>
+            <div class="price-num">$9<span style="font-size:1rem;color:var(--muted);font-weight:600;"> / month</span></div>
+            <div class="price-sub">Or $49 / year · Cancel anytime</div>
+          </div>
+          <ul class="check-list">
+            <li>Everything in Free Forever</li>
+            <li>All 20 locked Pro AI automation &amp; bill-cutting prompts</li>
+            <li>One-click Markdown &amp; printable PDF Blueprint export</li>
+            <li>Monthly updates with new AI income workflows</li>
+            <li>Instant license key activation</li>
+          </ul>
+          <button class="btn btn-gold open-pro-modal">Unlock Pro Access</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is my bank CSV uploaded to any server?</summary>
+          <p>No. Every transaction you upload or paste is parsed 100% locally inside your browser using JavaScript. Nothing leaves your device.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is this financial advice?</summary>
+          <p>No. AI Money Protocol provides educational calculators, automation frameworks, and prompt templates only—not personalized financial, legal, or tax advice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I activate Pro after paying?</summary>
+          <p>After checkout through our Merchant of Record (Lemon Squeezy), you receive a license key by email. Click <strong>Unlock Pro</strong>, paste your key, and all 24 prompts plus Blueprint exports unlock instantly. Want to test it first? Try <code>DEMO-PRO-2026</code>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 AI Money Protocol · Educational software only, not financial advice.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:danylodrebotr@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pro License Modal -->
+  <div id="proModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Unlock AI Money Protocol Pro</h3>
+        <button id="closeModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:0;">
+        Get instant access to all 20 Pro AI prompts, Markdown Blueprint exports, and printable PDF plans.
+      </p>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <a id="checkoutMonthlyBtn" href="#pricing" class="btn btn-outline">Monthly — $9/mo</a>
+        <a id="checkoutYearlyBtn" href="#pricing" class="btn btn-gold">Yearly — $49/yr</a>
+      </div>
+      <hr class="divider">
+      <div class="field-group">
+        <label class="field-label" for="licenseKeyInput">Already have a license key?</label>
+        <input id="licenseKeyInput" type="text" placeholder="Paste key or DEMO-PRO-2026">
+        <div id="licenseStatusText" style="font-size:0.78rem;color:var(--muted);margin-top:6px;"></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:space-between;">
+        <button id="deactivateLicenseBtn" class="btn btn-outline btn-sm">Clear Key</button>
+        <button id="activateLicenseBtn" class="btn btn-primary btn-sm">Activate Key</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/prompts_data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
