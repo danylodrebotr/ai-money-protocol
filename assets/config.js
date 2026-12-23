@@ -9,6 +9,10 @@ window.AMP_CONFIG = {
   // Paste your Lemon Squeezy (or Gumroad) checkout links below once your store is active.
   checkoutMonthlyUrl: "",
   checkoutYearlyUrl: "",
+  productPlaybookUrl: "",
+  productPromptsUrl: "",
+  productTrackerUrl: "",
+  productBundleUrl: "",
   lemonSqueezyValidateEndpoint: "https://api.lemonsqueezy.com/v1/licenses/validate",
   // Set to false after connecting live Lemon Squeezy payments.
   allowDemoKey: true,
