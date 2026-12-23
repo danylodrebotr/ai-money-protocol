@@ -1,0 +1,38 @@
+{
+  "site_url": "https://danylodrebotr.github.io/ai-money-protocol",
+  "articles": [
+    {
+      "id": 1,
+      "slug": "how-to-find-hidden-subscriptions-bank-statement",
+      "title": "How to Find Hidden Subscriptions on Your Bank Statement (10-Min Audit)",
+      "description": "Step-by-step 10-minute method to uncover forgotten recurring charges, silent price hikes, and duplicate apps privately without linking your bank login.",
+      "category": "Subscription Audits",
+      "keyword": "how to find hidden subscriptions on bank statement",
+      "published_at": "2026-12-24",
+      "read_time": "6 min read",
+      "cta_tool": "Subscription Leak Scanner"
+    },
+    {
+      "id": 2,
+      "slug": "automate-50-30-20-budget-payday-system",
+      "title": "How to Automate the 50/30/20 Budget on Payday (Zero-Willpower System)",
+      "description": "Set up a 4-account automated payday routing machine once and stop relying on willpower or daily expense tracking forever.",
+      "category": "Cash Flow Automation",
+      "keyword": "how to automate 50 30 20 budget on payday",
+      "published_at": "2026-12-24",
+      "read_time": "7 min read",
+      "cta_tool": "50/30/20 Payday Automator"
+    },
+    {
+      "id": 3,
+      "slug": "how-much-does-1-percent-investment-fee-cost",
+      "title": "How Much Does a 1% Investment Fee Actually Cost Over 30 Years?",
+      "description": "Real compounding math showing how a 1% to 1.2% fund or advisory fee quietly drains 20%+ of your long-term portfolio—and how to audit every account.",
+      "category": "Investing & Fees",
+      "keyword": "how much does a 1 percent investment fee cost over 30 years",
+      "published_at": "2026-12-24",
+      "read_time": "6 min read",
+      "cta_tool": "Investment Fee Destroyer"
+    }
+  ]
+}
