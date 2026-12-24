@@ -1,0 +1,58 @@
+name: SEO Blog Autopilot
+
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      custom_keyword:
+        description: "Optional custom SEO keyword (leave blank to pick next queued keyword)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-seo-article:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: seo_engine/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r seo_engine/requirements.txt
+
+      - name: Generate daily SEO article
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SITE_URL: https://danylodrebotr.github.io/ai-money-protocol
+          CUSTOM_KEYWORD: ${{ inputs.custom_keyword }}
+        run: |
+          if [ -n "$CUSTOM_KEYWORD" ]; then
+            python seo_engine/generate_post.py --keyword "$CUSTOM_KEYWORD"
+          else
+            python seo_engine/generate_post.py
+          fi
+
+      - name: Commit & push generated article
+        run: |
+          git config user.name "AI Money SEO Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add blog/ sitemap.xml rss.xml data/seo_history.json
+          if git diff --cached --quiet; then
+            echo "No new SEO changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(seo): publish daily article"
+          git push origin main
