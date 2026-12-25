@@ -55,6 +55,17 @@
       "published_at": "2026-12-24",
       "read_time": "7 min read",
       "cta_tool": "Subscription Leak Scanner"
+    },
+    {
+      "id": 6,
+      "slug": "private-subscription-tracker-without-bank-login",
+      "title": "How to Track Every Subscription Without Linking Your Bank Login",
+      "description": "Learn how to monitor and audit recurring bills securely without handing your bank credentials to third-party budgeting apps. Protect your data today.",
+      "category": "Privacy & Security",
+      "keyword": "subscription tracker without linking bank account",
+      "published_at": "2026-12-25",
+      "read_time": "4 min read",
+      "cta_tool": "Subscription Leak Scanner"
     }
   ]
 }
